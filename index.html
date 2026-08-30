@@ -1,0 +1,1397 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy Mart | Online Marketplace</title>
+<style>
+:root{
+--orange:#f4511e;
+--light:#fff7f2;
+--bg:#f5f6f8;
+--white:#fff;
+--text:#292929;
+--muted:#6b7280;
+--line:#e5e7eb;
+--green:#15803d}
+
+*{
+box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:var(--bg);
+color:var(--text)}
+
+button,input,select{
+font:inherit}
+
+button{
+cursor:pointer}
+
+.top{
+background:var(--orange);
+color:#fff;
+padding:8px 5%;
+font-size:12px;
+display:flex;
+justify-content:space-between}
+
+.nav{
+position:sticky;
+top:0;
+z-index:20;
+background:#fff;
+border-bottom:1px solid var(--line)}
+
+.navin{
+max-width:1450px;
+margin:auto;
+padding:14px 22px;
+display:flex;
+align-items:center;
+gap:14px}
+
+.logo{
+font-size:29px;
+font-weight:900;
+color:var(--orange);
+white-space:nowrap}
+
+.search{
+flex:1;
+display:flex;
+background:#f1f2f4;
+border:1px solid #ddd;
+border-radius:11px;
+overflow:hidden}
+
+.search input{
+flex:1;
+border:0;
+outline:0;
+background:transparent;
+padding:13px}
+
+.search button,.primary{
+background:var(--orange);
+color:#fff;
+border:0;
+font-weight:800;
+padding:12px 20px}
+
+.navlink{
+background:#fff;
+border:0;
+font-weight:700}
+
+.badge{
+background:var(--orange);
+color:#fff;
+border-radius:99px;
+padding:2px 7px;
+font-size:11px}
+
+.hero{
+max-width:1450px;
+margin:24px auto;
+padding:0 22px}
+
+.heroBox{
+min-height:325px;
+padding:48px;
+border-radius:24px;
+background:linear-gradient(120deg,#fff,#fff3eb);
+border:1px solid #ffdcca;
+display:flex;
+align-items:center;
+justify-content:space-between}
+
+.hero h1{
+font-size:50px;
+line-height:1.03;
+max-width:650px;
+margin:10px 0}
+
+.hero p{
+font-size:18px;
+color:#666;
+max-width:650px;
+line-height:1.6}
+
+.heroStat{
+background:#fff;
+padding:25px;
+border-radius:17px;
+border:1px solid #eee;
+width:280px;
+box-shadow:0 10px 30px #0001}
+
+.heroStat b{
+font-size:34px;
+color:var(--orange)}
+
+.container{
+max-width:1450px;
+margin:auto;
+padding:0 22px}
+
+.section{
+margin:34px 0}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px}
+
+h2{
+margin:0 0 15px}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:11px}
+
+.cat{
+background:#fff;
+border:1px solid var(--line);
+padding:16px;
+border-radius:12px;
+text-align:left;
+font-weight:800;
+min-height:60px;
+cursor:pointer;
+transition:.18s}
+
+.cat:hover{
+border-color:var(--orange);
+color:var(--orange)}
+
+.filters{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:17px}
+
+.filter{
+background:#fff;
+border:1px solid var(--line);
+padding:11px 13px;
+border-radius:99px}
+
+.products{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:16px}
+
+.card{
+background:#fff;
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden;
+cursor:pointer;
+transition:.18s;
+display:flex;
+flex-direction:column}
+
+.card:hover{
+transform:translateY(-3px);
+box-shadow:0 12px 28px #0001}
+
+.pic{
+height:190px;
+background:#fff;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center}
+
+.pic img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block}
+
+.discount{
+position:absolute;
+left:8px;
+top:8px;
+background:var(--orange);
+color:#fff;
+padding:5px 7px;
+border-radius:5px;
+font-size:11px;
+font-weight:800}
+
+.info{
+padding:13px;
+display:flex;
+flex-direction:column;
+flex:1}
+
+.brand{
+font-size:11px;
+color:var(--orange);
+font-weight:800}
+
+.name{
+font-weight:800;
+min-height:38px;
+margin:5px 0;
+line-height:1.3}
+
+.rating{
+font-size:13px;
+color:#9a6200}
+
+.price{
+font-size:19px;
+font-weight:900;
+margin-top:7px}
+
+.stock{
+font-size:12px;
+color:var(--green);
+margin-top:5px}
+
+.delivery{
+font-size:12px;
+color:#555;
+margin-top:4px}
+
+.wishlistBtn{
+background:#fff;
+border:1px solid #ddd;
+border-radius:8px;
+padding:9px 10px;
+margin-top:8px;
+width:100%;
+color:#333}
+
+.wishlistBtn.active{
+color:#e53935;
+border-color:#e53935;
+background:#fff5f5}
+
+.add{
+width:100%;
+margin-top:auto;
+background:var(--orange);
+color:#fff;
+border:0;
+border-radius:8px;
+padding:10px;
+font-weight:800}
+
+.drawer{
+position:fixed;
+right:-480px;
+top:0;
+width:480px;
+height:100%;
+z-index:50;
+background:#fff;
+box-shadow:-15px 0 40px #0002;
+transition:.25s;
+display:flex;
+flex-direction:column}
+
+.drawer.open{
+right:0}
+
+.drawerHead{
+padding:18px;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between}
+
+.cartItems{
+flex:1;
+overflow:auto;
+padding:18px}
+
+.cartItem{
+display:grid;
+grid-template-columns:70px 1fr auto;
+gap:11px;
+padding:14px 0;
+border-bottom:1px solid var(--line)}
+
+.cartItem img{
+width:70px;
+height:70px;
+object-fit:cover;
+border-radius:8px}
+
+.qty{
+display:flex;
+align-items:center;
+gap:6px;
+margin-top:8px}
+
+.qty button{
+width:28px;
+height:28px;
+border:1px solid #ddd;
+background:#f5f5f5;
+border-radius:6px}
+
+.remove{
+width:auto!important;
+background:#fff!important;
+border:0!important;
+color:#d33!important}
+
+.summary{
+padding:18px;
+border-top:1px solid var(--line)}
+
+.sumrow{
+display:flex;
+justify-content:space-between;
+margin:9px 0}
+
+.total{
+font-size:22px;
+font-weight:900}
+
+.modal{
+position:fixed;
+inset:0;
+background:#0006;
+display:none;
+align-items:center;
+justify-content:center;
+z-index:100;
+padding:18px}
+
+.modal.show{
+display:flex}
+
+.box{
+width:min(920px,100%);
+max-height:92vh;
+overflow:auto;
+background:#fff;
+border-radius:18px;
+padding:24px}
+
+.close{
+border:0;
+background:#eee;
+padding:8px 12px;
+border-radius:7px}
+
+.detail{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px}
+
+.detail>div>img{
+width:100%;
+height:410px;
+object-fit:cover;
+border-radius:14px}
+
+.meta{
+padding:10px 0;
+border-bottom:1px solid var(--line)}
+
+.sellerLink{
+border:0;
+background:#fff;
+color:var(--orange);
+font-weight:800;
+padding:0}
+
+.form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px}
+
+.field{
+display:flex;
+flex-direction:column;
+gap:6px}
+
+.field.full{
+grid-column:1/-1}
+
+.field input,.field select{
+padding:12px;
+border:1px solid #d8d8d8;
+border-radius:8px}
+
+.location{
+background:var(--light);
+border:1px solid #ffd8c5;
+border-radius:10px;
+padding:13px;
+margin:14px 0}
+
+.footer{
+margin-top:50px;
+background:#171717;
+color:#fff;
+padding:48px 22px}
+
+.footin{
+max-width:1450px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:30px}
+
+.footer .logo{
+color:#ff7a45}
+
+.footer p{
+color:#aaa;
+line-height:1.7;
+font-size:14px}
+
+.empty{
+background:#fff;
+border-radius:12px;
+padding:35px;
+text-align:center;
+color:#777}
+
+@media(max-width:1050px){
+.products{
+grid-template-columns:repeat(3,1fr)}
+
+.categories{
+grid-template-columns:repeat(3,1fr)}
+
+.heroStat{
+display:none}
+}
+
+@media(max-width:650px){
+.top{
+display:none}
+
+.navin{
+padding:10px}
+
+.logo{
+font-size:22px}
+
+.navlink{
+display:none}
+
+.hero{
+padding:0 10px}
+
+.container{
+padding:0 10px}
+
+.heroBox{
+padding:27px}
+
+.hero h1{
+font-size:35px}
+
+.categories,.products{
+grid-template-columns:repeat(2,1fr)}
+
+.pic{
+height:155px}
+
+.drawer{
+width:100%}
+
+.detail,.form{
+grid-template-columns:1fr}
+
+.detail>div>img{
+height:300px}
+
+.footin{
+grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<span>Buy Mart Marketplace</span>
+<span>Secure checkout • Buyer protection • Easy returns</span>
+</div>
+<nav class="nav">
+<div class="navin">
+<div class="logo">Buy Mart</div>
+<div class="search">
+<input id="searchInput" type="search" placeholder="Search products, brands, sellers or categories" onkeyup="if(event.key==='Enter')searchProducts()">
+<button onclick="searchProducts()">Search</button>
+</div>
+<button class="navlink" onclick="openWishlist()">Wishlist <span id="wishCount" class="badge">0</span></button>
+<button class="navlink" onclick="openAccount()">Account</button>
+<button class="navlink" onclick="openCart()">Cart <span id="cartCount" class="badge">0</span></button>
+</div>
+</nav>
+
+<section class="hero">
+<div class="heroBox">
+<div>
+<div style="color:var(--orange);font-weight:900">WELCOME TO BUY MART</div>
+<h1>Everything you need, all in one marketplace.</h1>
+<p>Explore 20 categories and 200 products from marketplace sellers with clear pricing, ratings, stock and delivery information.</p>
+<button class="primary" style="border-radius:9px" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Explore Products</button>
+</div>
+<div class="heroStat">
+<b id="statProducts">200</b>
+<div>products</div>
+<h3 id="statCategories">20 categories</h3>
+<div style="color:#777">Seller details, product descriptions, ratings and delivery estimates.</div>
+</div>
+</div>
+</section>
+
+<main class="container">
+<section class="section">
+<div class="row">
+<h2>Shop by Category</h2>
+<strong style="color:var(--orange)">20 categories</strong>
+</div>
+<div id="categories" class="categories"></div>
+</section>
+
+<section id="shop" class="section">
+<div class="row">
+<h2>All Products</h2>
+<strong id="resultCount" style="color:var(--orange)">200 products</strong>
+</div>
+<div class="filters">
+<select id="categoryFilter" class="filter" onchange="renderProducts()">
+<option value="">All Categories</option>
+</select>
+<select id="sortFilter" class="filter" onchange="renderProducts()">
+<option value="recommended">Recommended</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+<option value="rating">Highest Rated</option>
+</select>
+<button class="filter" onclick="clearFilters()">Clear</button>
+</div>
+<div id="products" class="products"></div>
+</section>
+</main>
+
+<aside id="cartDrawer" class="drawer">
+<div class="drawerHead">
+<h2>Shopping Cart</h2>
+<button class="close" onclick="closeCart()">Close</button>
+</div>
+<div id="cartItems" class="cartItems"></div>
+<div class="summary">
+<div class="sumrow">
+<span>Subtotal</span>
+<b id="subtotal">Rs. 0</b>
+</div>
+<div class="sumrow">
+<span>Delivery</span>
+<b id="cartDelivery">Rs. 0</b>
+</div>
+<div class="sumrow total">
+<span>Total</span>
+<span id="cartTotal">Rs. 0</span>
+</div>
+<button class="primary" style="width:100%;border-radius:8px" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
+</aside>
+
+<div id="productModal" class="modal">
+<div class="box">
+<div class="row">
+<h2>Product Details</h2>
+<button class="close" onclick="closeModal('productModal')">Close</button>
+</div>
+<div id="productDetail"></div>
+</div>
+</div>
+
+<div id="sellerModal" class="modal">
+<div class="box">
+<div class="row">
+<h2 id="sellerHeading">Seller Store</h2>
+<button class="close" onclick="closeModal('sellerModal')">Close</button>
+</div>
+<div id="sellerDetail"></div>
+</div>
+</div>
+
+<div id="checkoutModal" class="modal">
+<div class="box">
+<div class="row">
+<h2>Delivery & Checkout</h2>
+<button class="close" onclick="closeModal('checkoutModal')">Close</button>
+</div>
+<div class="form">
+<label class="field">
+<span>Full Name</span>
+<input id="fullName">
+</label>
+<label class="field">
+<span>Phone Number</span>
+<input id="phone">
+</label>
+<label class="field full">
+<span>Delivery Address</span>
+<input id="address" placeholder="House / building, street, area">
+</label>
+<label class="field">
+<span>City</span>
+<input id="city" placeholder="City">
+</label>
+<label class="field">
+<span>Delivery Method</span>
+<select id="deliveryMethod" onchange="updateCheckoutTotal()">
+<option value="199">Standard — 2 to 5 days — Rs. 199</option>
+<option value="349">Express — 1 to 2 days — Rs. 349</option>
+<option value="0">Free — 5 to 7 days — Rs. 0</option>
+</select>
+</label>
+</div>
+<div class="location">
+<b>Location Assistance</b>
+<p id="locationText" style="color:#666">Share your browser location to help with delivery.</p>
+<button class="primary" style="border-radius:7px" onclick="shareLocation()">Use My Current Location</button>
+</div>
+<div class="sumrow">
+<span>Order Total</span>
+<b id="checkoutTotal">Rs. 0</b>
+</div>
+<button class="primary" style="width:100%;border-radius:8px" onclick="placeOrder()">Place Order</button>
+</div>
+</div>
+
+<div id="accountModal" class="modal">
+<div class="box">
+<div class="row">
+<h2>Buy Mart Account</h2>
+<button class="close" onclick="closeModal('accountModal')">Close</button>
+</div>
+<p style="color:#666">Save your demo account details on this device.</p>
+<div class="form">
+<label class="field">
+<span>Name</span>
+<input id="accountName">
+</label>
+<label class="field">
+<span>Email</span>
+<input id="accountEmail" type="email">
+</label>
+</div>
+<button class="primary" style="border-radius:8px;margin-top:14px" onclick="saveAccount()">Save Account</button>
+<p id="accountStatus"></p>
+</div>
+</div>
+
+<div id="wishlistModal" class="modal">
+<div class="box">
+<div class="row">
+<h2>Wishlist</h2>
+<button class="close" onclick="closeModal('wishlistModal')">Close</button>
+</div>
+<div id="wishlistItems"></div>
+</div>
+</div>
+
+<footer class="footer">
+<div class="footin">
+<div>
+<div class="logo">Buy Mart</div>
+<p>A functional front-end marketplace built with HTML, CSS and JavaScript.</p>
+</div>
+<div>
+<b>Marketplace</b>
+<p>Categories<br>Products<br>Sellers<br>Deals</p>
+</div>
+<div>
+<b>Customer</b>
+<p>Account<br>Wishlist<br>Cart<br>Orders</p>
+</div>
+<div>
+<b>Support</b>
+<p>Delivery<br>Returns<br>Buyer Protection<br>Help</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Generate 100 Unique Sellers
+const SELLERS = Array.from({length: 100}, (_, i) => {
+  const idNum = String(i + 1).padStart(4, '0');
+  const names = [
+    "Apex Retail House", "Vertex Digital Store", "Urban Choice", "Prime Online Hub", "Nova Collection",
+    "Crest Marketplace", "Bright Retail", "Metro Goods", "Summit Sellers", "Aura Collection",
+    "Pulse Traders", "Zenith Electronics", "Echo Mart", "Vanguard Outlet", "Starlight Express",
+    "Beacon Supplies", "Pinnacle Deals", "Nexus Distribution", "Elysium Goods", "Quantum Retail",
+    "Horizon Traders", "Solstice Mart", "Kismet Outlets", "Orbit Digital", "Spectrum Store",
+    "Metro Choice", "NorthStar Store", "Orchid Market", "Pioneer Traders", "QuickCart House",
+    "Royal Retail", "Silverline Shop", "TopValue Store", "Urban Basket", "Vista Commerce",
+    "Anchor Retail", "Blissful Market", "Cascade Shop", "Destiny Store", "Evergreen Hub",
+    "Frontier Outlet", "Grand Bazaar", "Haven Mart", "Infinity Shop", "Jubilee Market", "Keystone Store",
+    "Legacy Retail", "Monarch Market", "Neptune Express", "Oasis Goods", "Golden Cart",
+    "FreshChoice Market", "Style Avenue", "Tech Avenue", "Everyday Hub", "Choice Central",
+    "SuperStore Online", "DirectCart", "EasyMart", "Mega Bazaar", "Paragon Outlets",
+    "Quartz Superstore", "Radiant Retail", "Sovereign Market", "Tranquil Shop", "Unity Outlet",
+    "Velocity Mart", "Wonderland Goods", "Xenon Retail", "Yield Traders", "Zephyr Outlet",
+    "Alpha Omnimart", "Bravo Emporium", "Charlie Superstore", "Delta Merchants", "Echo Hub",
+    "BrightChoice", "City Bazaar", "NovaMart", "Crest Choice", "Apex Bazaar",
+    "Vertex Mart", "UrbanMart Plus", "Prime Retail", "Metro Bazaar", "Summit Market",
+    "Foxtrot Retail", "Golf Outlet", "Hotel Trading Co", "India Supermart", "Juliet Commerce",
+    "Kilo Goods", "Lima Marketplace", "Mike Merchants", "November Bazaar", "Oscar Superstore"
+  ];
+  return { id: `BM-SLR-${idNum}`, name: names[i] || `Seller Hub ${i+1}` };
+});
+
+const CATEGORIES_LIST = [
+  "Electronics", "Mobile Phones & Tablets", "Computers & Laptops", "TV & Home Entertainment",
+  "Audio & Headphones", "Cameras & Photography", "Gaming", "Smartwatches & Wearables",
+  "Fashion", "Shoes & Footwear", "Bags & Luggage", "Books & Stationery",
+  "Toys & Kids", "Sports & Fitness", "Home & Living", "Furniture",
+  "Kitchen & Dining", "Home Appliances", "Beauty & Personal Care", "Groceries & Essentials"
+];
+
+// Helper to construct exact product-matching unsplash direct image URLs
+function imgUrl(id) {
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
+}
+
+// Exactly 200 Products (20 Categories * 10 Products Each)
+const PRODUCTS_DATA = [
+  // 1. Electronics
+  { id: "BM-PRD-00001", name: "Bluetooth Speaker", category: "Electronics", brand: "Anker", price: 3499, rating: 4.8, reviews: 87, stock: 16, days: 3, discount: 10, image: imgUrl("1545454675-3531b543be5d"), description: "High performance portable bluetooth speaker with deep bass." },
+  { id: "BM-PRD-00002", name: "Portable Speaker Blue", category: "Electronics", brand: "JBL", price: 4999, rating: 4.6, reviews: 124, stock: 27, days: 2, discount: 12, image: imgUrl("1608043152269-423dbba4e7e1"), description: "Compact waterproof portable speaker in vibrant blue." },
+  { id: "BM-PRD-00003", name: "Wireless Mouse White", category: "Electronics", brand: "Logitech", price: 1899, rating: 4.4, reviews: 161, stock: 38, days: 4, discount: 5, image: imgUrl("1615663245857-ac93bb7c39e7"), description: "Ergonomic silent wireless computer mouse." },
+  { id: "BM-PRD-00004", name: "USB-C Hub Adapter", category: "Electronics", brand: "UGREEN", price: 2399, rating: 4.5, reviews: 196, stock: 29, days: 3, discount: 7, image: imgUrl("1518770660439-4636190af475"), description: "Compact USB-C hub with HDMI, USB, and charging ports." },
+  { id: "BM-PRD-00005", name: "Power Bank 20000mAh", category: "Electronics", brand: "Anker", price: 4500, rating: 4.9, reviews: 235, stock: 14, days: 3, discount: 8, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWdfiVsXuR9KLNBXu6IQMSVLmsOsvD9CA-Fb7kIpeROA&s=10", description: "High capacity fast-charging power bank for all devices." },
+  { id: "BM-PRD-00006", name: "Smart Plug WiFi", category: "Electronics", brand: "TP-Link", price: 1999, rating: 4.7, reviews: 272, stock: 25, days: 2, discount: 10, image: imgUrl("1558089687-f282ffcbc126"), description: "WiFi smart plug compatible with voice assistants." },
+  { id: "BM-PRD-00007", name: "LED Desk Lamp", category: "Electronics", brand: "Philips", price: 2850, rating: 4.5, reviews: 309, stock: 36, days: 5, discount: 14, image: imgUrl("1534073828943-f801091bb18c"), description: "Dimmable LED desk lamp with eye-care brightness control." },
+  { id: "BM-PRD-00008", name: "USB-C Fast Cable", category: "Electronics", brand: "UGREEN", price: 899, rating: 4.3, reviews: 346, stock: 47, days: 2, discount: 5, image: imgUrl("1583863788434-e58a36330cf0"), description: "Durable braided nylon USB-C fast charging cable." },
+  { id: "BM-PRD-00009", name: "Multi Charging Cable", category: "Electronics", brand: "Baseus", price: 1299, rating: 4.1, reviews: 383, stock: 12, days: 3, discount: 7, image: imgUrl("1544716278-ca5e3f4abd8c"), description: "3-in-1 multi USB charging cable for universal compatibility." },
+  { id: "BM-PRD-00010", name: "64GB USB Flash Drive", category: "Electronics", brand: "SanDisk", price: 1150, rating: 4.8, reviews: 420, stock: 23, days: 2, discount: 10, image: imgUrl("1597872200969-2b65d56bd16b"), description: "High speed USB 3.0 flash drive for secure data storage." },
+
+  // 2. Mobile Phones & Tablets
+  { id: "BM-PRD-00011", name: "Galaxy A15 Smartphone", category: "Mobile Phones & Tablets", brand: "Samsung", price: 42999, rating: 4.3, reviews: 1012, stock: 15, days: 2, discount: 5, image: imgUrl("1610945265064-0e34e5519bbf"), description: "Sleek smartphone with Super AMOLED display and multi-camera system." },
+  { id: "BM-PRD-00012", name: "iPhone 13 Smartphone", category: "Mobile Phones & Tablets", brand: "Apple", price: 175000, rating: 4.8, reviews: 1049, stock: 26, days: 3, discount: 7, image: imgUrl("1511707171634-5f897ff02aa9"), description: "Advanced dual-camera system with A15 Bionic chip." },
+  { id: "BM-PRD-00013", name: "Redmi Note 13 Smartphone", category: "Mobile Phones & Tablets", brand: "Xiaomi", price: 54999, rating: 4.5, reviews: 1086, stock: 37, days: 2, discount: 8, image: imgUrl("1598327105666-5b89351aff97"), description: "108MP camera smartphone with ultra-smooth 120Hz display." },
+  { id: "BM-PRD-00014", name: "Nord CE Smartphone", category: "Mobile Phones & Tablets", brand: "OnePlus", price: 68999, rating: 4.6, reviews: 1123, stock: 48, days: 4, discount: 6, image: imgUrl("1565849904461-04a58ad377e0"), description: "Fast charging 5G smartphone with crisp AMOLED panel." },
+  { id: "BM-PRD-00015", name: "Reno Smartphone", category: "Mobile Phones & Tablets", brand: "Oppo", price: 79999, rating: 4.4, reviews: 1160, stock: 13, days: 2, discount: 10, image: imgUrl("1580910051074-3eb694886505"), description: "Portrait expert smartphone with ultra-slim design." },
+  { id: "BM-PRD-00016", name: "Y Series Smartphone", category: "Mobile Phones & Tablets", brand: "Vivo", price: 38999, rating: 4.2, reviews: 1197, stock: 24, days: 3, discount: 9, image: imgUrl("1574944985070-8f3ebc6b79d2"), description: "Long-lasting battery phone with crystal clear HD screen." },
+  { id: "BM-PRD-00017", name: "C Series Smartphone", category: "Mobile Phones & Tablets", brand: "Realme", price: 31999, rating: 4.1, reviews: 1234, stock: 35, days: 2, discount: 12, image: imgUrl("1512499617640-c74ae3a79d37"), description: "Budget friendly smartphone with dynamic camera features." },
+  { id: "BM-PRD-00018", name: "G Series Smartphone", category: "Mobile Phones & Tablets", brand: "Nokia", price: 27999, rating: 4.0, reviews: 1271, stock: 46, days: 5, discount: 15, image: imgUrl("1585060544812-6b45742d762f"), description: "Durable Android phone with multi-day battery life." },
+  { id: "BM-PRD-00019", name: "Galaxy Tab A9 Tablet", category: "Mobile Phones & Tablets", brand: "Samsung", price: 48999, rating: 4.5, reviews: 1308, stock: 11, days: 2, discount: 8, image: imgUrl("1544244015-0df4b3ffc6b0"), description: "8.7-inch immersive display tablet for entertainment and study." },
+  { id: "BM-PRD-00020", name: "iPad 10th Gen Tablet", category: "Mobile Phones & Tablets", brand: "Apple", price: 128000, rating: 4.9, reviews: 1345, stock: 22, days: 3, discount: 5, image: imgUrl("1561154464-82e9adf32764"), description: "All-screen 10.9-inch liquid retina display tablet." },
+
+  // 3. Computers & Laptops
+  { id: "BM-PRD-00021", name: "15.6-inch Core i5 Laptop", category: "Computers & Laptops", brand: "HP", price: 135000, rating: 4.7, reviews: 137, stock: 14, days: 3, discount: 10, image: imgUrl("1496181133206-80ce9b88a853"), description: "Reliable 15.6-inch laptop for office work and multitasking." },
+  { id: "BM-PRD-00022", name: "Inspiron Laptop", category: "Computers & Laptops", brand: "Dell", price: 142000, rating: 4.5, reviews: 174, stock: 25, days: 2, discount: 8, image: imgUrl("1588872657578-7efd1f1555ed"), description: "High performance laptop with sleek metallic body." },
+  { id: "BM-PRD-00023", name: "IdeaPad Laptop", category: "Computers & Laptops", brand: "Lenovo", price: 129000, rating: 4.3, reviews: 211, stock: 36, days: 4, discount: 12, image: imgUrl("1525547719571-a2d4ac8945e2"), description: "Lightweight laptop designed for students and mobility." },
+  { id: "BM-PRD-00024", name: "MacBook Air", category: "Computers & Laptops", brand: "Apple", price: 280000, rating: 4.9, reviews: 248, stock: 47, days: 2, discount: 5, image: imgUrl("1517336714731-489689fd1ca8"), description: "Ultra-thin laptop powered by M-series silicon chip." },
+  { id: "BM-PRD-00025", name: "Aspire Laptop", category: "Computers & Laptops", brand: "Acer", price: 115000, rating: 4.2, reviews: 285, stock: 12, days: 3, discount: 15, image: imgUrl("1541807084-5c52b6b3adef"), description: "Everyday computing laptop with high clarity screen." },
+  { id: "BM-PRD-00026", name: "VivoBook Laptop", category: "Computers & Laptops", brand: "ASUS", price: 138000, rating: 4.6, reviews: 322, stock: 23, days: 2, discount: 7, image: imgUrl("1484788984921-03950022c9ef"), description: "Vibrant OLED display laptop for creators." },
+  { id: "BM-PRD-00027", name: "Modern Laptop", category: "Computers & Laptops", brand: "MSI", price: 149000, rating: 4.4, reviews: 359, stock: 34, days: 4, discount: 9, image: imgUrl("1603302576837-37561b2e2302"), description: "Slim business laptop with high speed performance." },
+  { id: "BM-PRD-00028", name: "24-inch Monitor", category: "Computers & Laptops", brand: "HP", price: 34500, rating: 4.5, reviews: 396, stock: 45, days: 2, discount: 10, image: imgUrl("1527443224154-c4a3942d3acf"), description: "Full HD 24-inch monitor with borderless frame." },
+  { id: "BM-PRD-00029", name: "27-inch IPS Monitor", category: "Computers & Laptops", brand: "Dell", price: 52000, rating: 4.8, reviews: 433, stock: 10, days: 3, discount: 12, image: imgUrl("1551645120-d70bfe84c826"), description: "Crisp 27-inch IPS monitor with wide viewing angles." },
+  { id: "BM-PRD-00030", name: "Wireless Keyboard Everyday", category: "Computers & Laptops", brand: "Lenovo", price: 3500, rating: 4.1, reviews: 470, stock: 21, days: 2, discount: 5, image: imgUrl("1587829741301-dc798b83add3"), description: "Full-size wireless computer keyboard with quiet keys." },
+
+  // 4. TV & Home Entertainment
+  { id: "BM-PRD-00031", name: "43-inch 4K Smart TV", category: "TV & Home Entertainment", brand: "Samsung", price: 89000, rating: 4.7, reviews: 1062, stock: 13, days: 3, discount: 10, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7bYKytguxcFno0jo03P1jtt7lr0BQyfkfCXlYKIxvLg&s=10", description: "4K UHD Smart TV with HDR picture quality." },
+  { id: "BM-PRD-00032", name: "50-inch 4K Smart TV", category: "TV & Home Entertainment", brand: "LG", price: 115000, rating: 4.8, reviews: 1099, stock: 24, days: 2, discount: 12, image: imgUrl("1593305841991-05c297ba4575"), description: "AI powered Smart TV with WebOS and magic remote." },
+  { id: "BM-PRD-00033", name: "55-inch Bravia Smart TV", category: "TV & Home Entertainment", brand: "Sony", price: 165000, rating: 4.9, reviews: 1136, stock: 35, days: 4, discount: 8, image: imgUrl("1577971132997-c10be9372519"), description: "Premium 4K HDR LED television with immersive sound." },
+  { id: "BM-PRD-00034", name: "43-inch Google TV", category: "TV & Home Entertainment", brand: "TCL", price: 68000, rating: 4.3, reviews: 1173, stock: 46, days: 2, discount: 15, image: imgUrl("1509198397868-475647b2a1e5"), description: "Smart Google TV with built-in Chromecast and Dolby Audio." },
+  { id: "BM-PRD-00035", name: "50-inch 4K TV", category: "TV & Home Entertainment", brand: "Hisense", price: 79000, rating: 4.2, reviews: 1210, stock: 11, days: 3, discount: 11, image: imgUrl("1461151304267-38535e780c79"), description: "Vivid color 4K UHD Smart television." },
+  { id: "BM-PRD-00036", name: "43-inch Smart TV", category: "TV & Home Entertainment", brand: "Haier", price: 62000, rating: 4.1, reviews: 1247, stock: 22, days: 2, discount: 14, image: imgUrl("1567690187548-f07b1d7bf5a9"), description: "Frameless Android Smart TV with wide angle view." },
+  { id: "BM-PRD-00037", name: "Soundbar Audio System", category: "TV & Home Entertainment", brand: "Samsung", price: 28000, rating: 4.6, reviews: 1284, stock: 33, days: 2, discount: 10, image: imgUrl("1545454675-3531b543be5d?a"), description: "2.1 Channel soundbar with wireless subwoofer." },
+  { id: "BM-PRD-00038", name: "Home Theatre Soundbar", category: "TV & Home Entertainment", brand: "Sony", price: 42000, rating: 4.7, reviews: 1321, stock: 44, days: 5, discount: 7, image: imgUrl("1508700115892-45ecd05ae2ad"), description: "Cinematic surround soundbar with Dolby Digital." },
+  { id: "BM-PRD-00039", name: "TV Soundbar Speaker", category: "TV & Home Entertainment", brand: "JBL", price: 24500, rating: 4.4, reviews: 1358, stock: 9, days: 2, discount: 12, image: imgUrl("1511671782779-c97d3d27a1d4"), description: "Compact TV soundbar with crystal clear dialogue mode." },
+  { id: "BM-PRD-00040", name: "Streaming Device 4K", category: "TV & Home Entertainment", brand: "Chromecast", price: 14500, rating: 4.8, reviews: 1395, stock: 20, days: 3, discount: 5, image: imgUrl("1544244015-0df4b3ffc6b0?a"), description: "4K media streaming device with voice search remote." },
+
+  // 5. Audio & Headphones
+  { id: "BM-PRD-00041", name: "Wireless Noise Cancelling Headphones", category: "Audio & Headphones", brand: "Sony", price: 65000, rating: 4.9, reviews: 187, stock: 12, days: 3, discount: 10, image: imgUrl("1505740420928-5e560c06d30e"), description: "Industry-leading noise cancelling over-ear headphones." },
+  { id: "BM-PRD-00042", name: "Bluetooth Headphones", category: "Audio & Headphones", brand: "JBL", price: 12500, rating: 4.5, reviews: 224, stock: 23, days: 2, discount: 15, image: imgUrl("1583394838336-acd977736f90"), description: "Wireless on-ear headphones with pure bass sound." },
+  { id: "BM-PRD-00043", name: "Over-Ear Headphones", category: "Audio & Headphones", brand: "Anker", price: 18500, rating: 4.6, reviews: 261, stock: 34, days: 4, discount: 8, image: imgUrl("1484704849700-f032a568e944"), description: "Active noise cancelling headphones with soft memory foam earcups." },
+  { id: "BM-PRD-00044", name: "Quiet Headphones", category: "Audio & Headphones", brand: "Bose", price: 85000, rating: 4.8, reviews: 298, stock: 45, days: 2, discount: 5, image: imgUrl("1546435770-a3e426bf472b"), description: "World-class quiet comfort wireless acoustic headphones." },
+  { id: "BM-PRD-00045", name: "Wired Headphones Studio", category: "Audio & Headphones", brand: "Sennheiser", price: 29000, rating: 4.7, reviews: 335, stock: 10, days: 3, discount: 12, image: imgUrl("1590658268037-6bf12165a8df"), description: "Studio monitor wired headphones for precise audio reproduction." },
+  { id: "BM-PRD-00046", name: "Wireless Earbuds", category: "Audio & Headphones", brand: "JBL", price: 9800, rating: 4.3, reviews: 372, stock: 21, days: 2, discount: 10, image: imgUrl("1590658006821-04f4008d5717"), description: "True wireless in-ear stereo earbuds." },
+  { id: "BM-PRD-00047", name: "True Wireless Earbuds", category: "Audio & Headphones", brand: "Sony", price: 38000, rating: 4.7, reviews: 409, stock: 32, days: 3, discount: 7, image: imgUrl("1606220588913-b3aacb4d2f46"), description: "Premium noise cancelling true wireless earbuds." },
+  { id: "BM-PRD-00048", name: "Noise Cancelling Earbuds", category: "Audio & Headphones", brand: "Anker", price: 14500, rating: 4.4, reviews: 446, stock: 43, days: 2, discount: 14, image: imgUrl("1603921326210-6edd2d606712"), description: "In-ear bluetooth earbuds with targeted noise cancellation." },
+  { id: "BM-PRD-00049", name: "AirPods Pro", category: "Audio & Headphones", brand: "Apple", price: 69000, rating: 4.9, reviews: 483, stock: 8, days: 2, discount: 5, image: imgUrl("1600294037681-c80b4cb5b434"), description: "AirPods with spatial audio and active noise cancellation." },
+  { id: "BM-PRD-00050", name: "Galaxy Buds Wireless", category: "Audio & Headphones", brand: "Samsung", price: 29500, rating: 4.5, reviews: 520, stock: 19, days: 4, discount: 9, image: imgUrl("1592921870789-04563d55041c"), description: "Ergonomic wireless earbuds tuned by AKG." },
+
+  // 6. Cameras & Photography
+  { id: "BM-PRD-00051", name: "EOS Mirrorless Camera", category: "Cameras & Photography", brand: "Canon", price: 185000, rating: 4.8, reviews: 1112, stock: 11, days: 3, discount: 8, image: imgUrl("1516035069371-29a1b244cc32"), description: "High resolution mirrorless digital camera with 4K video recording." },
+  { id: "BM-PRD-00052", name: "Mirrorless Camera Z", category: "Cameras & Photography", brand: "Nikon", price: 195000, rating: 4.7, reviews: 1149, stock: 22, days: 2, discount: 10, image: imgUrl("1502920917128-1aa500764cbd"), description: "Full-frame mirrorless camera for photography enthusiasts." },
+  { id: "BM-PRD-00053", name: "Alpha Mirrorless Camera", category: "Cameras & Photography", brand: "Sony", price: 240000, rating: 4.9, reviews: 1186, stock: 33, days: 4, discount: 5, image: imgUrl("1512790182412-b19e6d61b39a"), description: "Ultra-fast autofocus mirrorless camera." },
+  { id: "BM-PRD-00054", name: "X-Series Digital Camera", category: "Cameras & Photography", brand: "Fujifilm", price: 210000, rating: 4.6, reviews: 1223, stock: 44, days: 2, discount: 7, image: imgUrl("1500648767791-00dcc994a43e"), description: "Compact vintage design camera with film simulation modes." },
+  { id: "BM-PRD-00055", name: "Lumix Digital Camera", category: "Cameras & Photography", brand: "Panasonic", price: 145000, rating: 4.4, reviews: 1260, stock: 9, days: 3, discount: 12, image: imgUrl("1526170375885-4d8ecf77b99f"), description: "Hybrid photo and 4K video mirrorless camera body." },
+  { id: "BM-PRD-00056", name: "Action Camera Black", category: "Cameras & Photography", brand: "GoPro", price: 98000, rating: 4.8, reviews: 1297, stock: 20, days: 2, discount: 10, image: imgUrl("1565849904461-04a58ad377e0?a"), description: "Waterproof action camera with hyper-smooth stabilization." },
+  { id: "BM-PRD-00057", name: "Action Camera Pocket", category: "Cameras & Photography", brand: "DJI", price: 85000, rating: 4.7, reviews: 1334, stock: 31, days: 3, discount: 9, image: imgUrl("1508614589041-895b88991e3e"), description: "Handheld gimbal action camera for ultra-steady video." },
+  { id: "BM-PRD-00058", name: "24MP DSLR Camera", category: "Cameras & Photography", brand: "Canon", price: 125000, rating: 4.5, reviews: 1371, stock: 42, days: 2, discount: 15, image: imgUrl("1617005082133-548c4dd27f35"), description: "Versatile DSLR camera kit with 18-55mm lens." },
+  { id: "BM-PRD-00059", name: "DSLR Camera Kit", category: "Cameras & Photography", brand: "Nikon", price: 118000, rating: 4.3, reviews: 1408, stock: 7, days: 4, discount: 14, image: imgUrl("1519638399535-1b036603ac77"), description: "Classic DSLR camera with optical viewfinder." },
+  { id: "BM-PRD-00060", name: "50mm Camera Lens", category: "Cameras & Photography", brand: "Sony", price: 45000, rating: 4.9, reviews: 1445, stock: 18, days: 2, discount: 6, image: imgUrl("1617005082133-548c4dd27f35?a"), description: "Prime portrait 50mm f/1.8 optical camera lens." },
+
+  // 7. Gaming
+  { id: "BM-PRD-00061", name: "PlayStation 5 Controller", category: "Gaming", brand: "Sony", price: 19500, rating: 4.9, reviews: 237, stock: 10, days: 2, discount: 5, image: imgUrl("1606813907291-d86efa9b94db"), description: "Wireless gamepad controller with haptic feedback." },
+  { id: "BM-PRD-00062", name: "Xbox Wireless Controller", category: "Gaming", brand: "Microsoft", price: 18500, rating: 4.8, reviews: 274, stock: 21, days: 3, discount: 8, image: imgUrl("1600080972464-8e5f35f63d08"), description: "Ergonomic gaming controller for console and PC." },
+  { id: "BM-PRD-00063", name: "Switch Pro Controller", category: "Gaming", brand: "Nintendo", price: 17500, rating: 4.6, reviews: 311, stock: 32, days: 2, discount: 10, image: imgUrl("1578303512597-81e6cc155b3e"), description: "Precision pro wireless controller for handheld console." },
+  { id: "BM-PRD-00064", name: "Gaming Mouse RGB", category: "Gaming", brand: "Razer", price: 8900, rating: 4.7, reviews: 348, stock: 43, days: 4, discount: 12, image: imgUrl("1615663245857-ac93bb7c39e7?a"), description: "High-DPI optical gaming mouse with custom RGB light." },
+  { id: "BM-PRD-00065", name: "Gaming Mouse Classic", category: "Gaming", brand: "Logitech", price: 7500, rating: 4.5, reviews: 385, stock: 8, days: 2, discount: 15, image: imgUrl("1527864550417-7fd91fc51a46"), description: "Lightweight programmable gaming mouse." },
+  { id: "BM-PRD-00066", name: "Gaming Keyboard RGB", category: "Gaming", brand: "Corsair", price: 14500, rating: 4.6, reviews: 422, stock: 19, days: 3, discount: 10, image: imgUrl("1587829741301-dc798b83add3?a"), description: "Mechanical feel illuminated gaming keyboard." },
+  { id: "BM-PRD-00067", name: "Mechanical Gaming Keyboard", category: "Gaming", brand: "Razer", price: 22000, rating: 4.8, reviews: 459, stock: 30, days: 2, discount: 7, image: imgUrl("1511467687858-23d96c32e4ae"), description: "Tactile mechanical gaming keyboard with wrist rest." },
+  { id: "BM-PRD-00068", name: "Gaming Headset Surround", category: "Gaming", brand: "HyperX", price: 12800, rating: 4.7, reviews: 496, stock: 41, days: 2, discount: 11, image: imgUrl("1599669454699-248893623440"), description: "Comfortable gaming headset with detachable microphone." },
+  { id: "BM-PRD-00069", name: "Gaming Headset Premium", category: "Gaming", brand: "SteelSeries", price: 24500, rating: 4.9, reviews: 533, stock: 6, days: 4, discount: 5, image: imgUrl("1546435770-a3e426bf472b?a"), description: "Multi-platform lossless wireless gaming headset." },
+  { id: "BM-PRD-00070", name: "Gaming Headset Light", category: "Gaming", brand: "Logitech", price: 9500, rating: 4.3, reviews: 570, stock: 17, days: 2, discount: 14, image: imgUrl("1583394838336-acd977736f90?a"), description: "Ultra-lightweight stereo gaming headset." },
+
+  // 8. Smartwatches & Wearables
+  { id: "BM-PRD-00071", name: "Watch Series Smartwatch", category: "Smartwatches & Wearables", brand: "Apple", price: 115000, rating: 4.9, reviews: 1162, stock: 9, days: 2, discount: 5, image: imgUrl("1508685096489-7aacd43bd3b1"), description: "Advanced fitness tracker smartwatch with retina display." },
+  { id: "BM-PRD-00072", name: "Galaxy Watch Smartwatch", category: "Smartwatches & Wearables", brand: "Samsung", price: 65000, rating: 4.7, reviews: 1199, stock: 20, days: 3, discount: 8, image: imgUrl("1523275335684-37898b6baf30"), description: "Sleek round face smartwatch with health monitoring." },
+  { id: "BM-PRD-00073", name: "GTS Smartwatch", category: "Smartwatches & Wearables", brand: "Amazfit", price: 22000, rating: 4.5, reviews: 1236, stock: 31, days: 2, discount: 12, image: imgUrl("1579586337278-3befd40fd17a"), description: "Ultra-slim smartwatch with 14-day battery life." },
+  { id: "BM-PRD-00074", name: "Fit Smartwatch", category: "Smartwatches & Wearables", brand: "Huawei", price: 18500, rating: 4.3, reviews: 1273, stock: 42, days: 4, discount: 15, image: imgUrl("1510017803414-0bc09412332c"), description: "HD AMOLED smartwatch with multi-workout modes." },
+  { id: "BM-PRD-00075", name: "Smart Fitness Band", category: "Smartwatches & Wearables", brand: "Xiaomi", price: 8500, rating: 4.6, reviews: 1310, stock: 7, days: 2, discount: 10, image: imgUrl("1575311373937-040b8e1fd5b6"), description: "Lightweight activity tracker band with heart rate monitor." },
+  { id: "BM-PRD-00076", name: "Fitness Tracker HR", category: "Smartwatches & Wearables", brand: "Fitbit", price: 28000, rating: 4.4, reviews: 1347, stock: 18, days: 3, discount: 9, image: imgUrl("1557935728-e6d1eaabe558"), description: "Daily health and fitness tracker with stress score." },
+  { id: "BM-PRD-00077", name: "GPS Fitness Watch", category: "Smartwatches & Wearables", brand: "Garmin", price: 72000, rating: 4.8, reviews: 1384, stock: 29, days: 2, discount: 6, image: imgUrl("1517502884422-41eaead166d4"), description: "Rugged GPS smartwatch built for outdoor sports." },
+  { id: "BM-PRD-00078", name: "ColorFit Smartwatch", category: "Smartwatches & Wearables", brand: "Noise", price: 9999, rating: 4.2, reviews: 1421, stock: 40, days: 5, discount: 14, image: imgUrl("1508685096489-7aacd43bd3b1?a"), description: "Stylish touch screen smartwatch with custom watch faces." },
+  { id: "BM-PRD-00079", name: "Sport Smartwatch", category: "Smartwatches & Wearables", brand: "Realme", price: 12500, rating: 4.1, reviews: 1458, stock: 5, days: 2, discount: 11, image: imgUrl("1523275335684-37898b6baf30?a"), description: "Bright display smartwatch with continuous blood oxygen monitor." },
+  { id: "BM-PRD-00080", name: "Gen Smartwatch Leather", category: "Smartwatches & Wearables", brand: "Fossil", price: 42000, rating: 4.5, reviews: 1495, stock: 16, days: 3, discount: 10, image: imgUrl("1522335789203-aabd1fc54bc9"), description: "Classic leather strap smartwatch powered by Wear OS." },
+
+  // 9. Fashion
+  { id: "BM-PRD-00081", name: "Printed Lawn Dress", category: "Fashion", brand: "Khaadi", price: 5990, rating: 4.6, reviews: 287, stock: 8, days: 3, discount: 10, image: imgUrl("1515886657613-9f3515b0c78f"), description: "Elegant unstitched 3-piece printed lawn dress." },
+  { id: "BM-PRD-00082", name: "Embroidered Lawn Dress", category: "Fashion", brand: "Sapphire", price: 7490, rating: 4.7, reviews: 324, stock: 19, days: 2, discount: 12, image: imgUrl("1539109136881-3be0616acf4b"), description: "Fine cotton embroidered lawn dress kit." },
+  { id: "BM-PRD-00083", name: "Floral Maxi Dress", category: "Fashion", brand: "Gul Ahmed", price: 6800, rating: 4.4, reviews: 361, stock: 30, days: 4, discount: 8, image: imgUrl("1496747611176-843222e1e57c"), description: "Flowy summer floral maxi dress." },
+  { id: "BM-PRD-00084", name: "Printed Cotton Kurta", category: "Fashion", brand: "Limelight", price: 3200, rating: 4.3, reviews: 398, stock: 41, days: 2, discount: 15, image: imgUrl("1583743814966-8936f5b7be1a"), description: "Traditional printed cotton women's kurta." },
+  { id: "BM-PRD-00085", name: "Embroidered Kurta", category: "Fashion", brand: "Nishat Linen", price: 4500, rating: 4.5, reviews: 435, stock: 6, days: 3, discount: 10, image: imgUrl("1618244972963-dbee1a7edc95"), description: "Intricately embroidered casual kurta." },
+  { id: "BM-PRD-00086", name: "Casual Cotton Shirt", category: "Fashion", brand: "Generation", price: 3800, rating: 4.2, reviews: 472, stock: 17, days: 2, discount: 14, image: imgUrl("1598033129183-c4f50c736f10"), description: "Breathable casual button-down cotton shirt." },
+  { id: "BM-PRD-00087", name: "Basic T-Shirt Black", category: "Fashion", brand: "Outfitters", price: 1800, rating: 4.5, reviews: 509, stock: 28, days: 2, discount: 5, image: imgUrl("1521572267360-ee0c2909d518"), description: "100% combed cotton black crewneck t-shirt." },
+  { id: "BM-PRD-00088", name: "Denim Jeans Blue", category: "Fashion", brand: "Breakout", price: 4200, rating: 4.6, reviews: 546, stock: 39, days: 3, discount: 10, image: imgUrl("1541099649105-f69ad21f3246"), description: "Classic blue slim fit denim jeans." },
+  { id: "BM-PRD-00089", name: "Straight Fit Jeans", category: "Fashion", brand: "Levi's", price: 8900, rating: 4.8, reviews: 583, stock: 50, days: 2, discount: 7, image: imgUrl("1542272604-780c36856d62"), description: "Original straight fit durable denim jeans." },
+  { id: "BM-PRD-00090", name: "Cotton Fleece Hoodie", category: "Fashion", brand: "Uniqlo", price: 5500, rating: 4.7, reviews: 620, stock: 15, days: 4, discount: 12, image: imgUrl("1556905055-8f358a7a47b2"), description: "Soft cozy fleece pullover hoodie." },
+
+  // 10. Shoes & Footwear
+  { id: "BM-PRD-00091", name: "Air Running Shoes", category: "Shoes & Footwear", brand: "Nike", price: 24500, rating: 4.8, reviews: 1212, stock: 7, days: 2, discount: 10, image: imgUrl("1542291026-7eec264c27ff"), description: "Cushioned lightweight running sneakers." },
+  { id: "BM-PRD-00092", name: "Ultraboost Running Shoes", category: "Shoes & Footwear", brand: "Adidas", price: 28000, rating: 4.9, reviews: 1249, stock: 18, days: 3, discount: 8, image: imgUrl("1584735935682-2f2b69dff9d2"), description: "High performance responsive running footwear." },
+  { id: "BM-PRD-00093", name: "Training Shoes", category: "Shoes & Footwear", brand: "Puma", price: 16500, rating: 4.5, reviews: 1286, stock: 29, days: 2, discount: 12, image: imgUrl("1608231387042-66d1773070a5"), description: "Durable cross-training gym athletic shoes." },
+  { id: "BM-PRD-00094", name: "Walking Shoes Comfort", category: "Shoes & Footwear", brand: "Skechers", price: 14000, rating: 4.7, reviews: 1323, stock: 40, days: 4, discount: 15, image: imgUrl("1595950653106-6c9ebd614d3a"), description: "Slip-on cushioned walking shoes with arch support." },
+  { id: "BM-PRD-00095", name: "Classic Sneakers", category: "Shoes & Footwear", brand: "New Balance", price: 19500, rating: 4.6, reviews: 1360, stock: 5, days: 2, discount: 6, image: imgUrl("1539185441755-769473a23570"), description: "Retro style lifestyle streetwear sneakers." },
+  { id: "BM-PRD-00096", name: "Gel Running Shoes", category: "Shoes & Footwear", brand: "Asics", price: 21000, rating: 4.7, reviews: 1397, stock: 16, days: 3, discount: 10, image: imgUrl("1582588678413-dbf45f4823e9"), description: "Long distance running shoes with gel cushioning." },
+  { id: "BM-PRD-00097", name: "School Formal Shoes", category: "Shoes & Footwear", brand: "Bata", price: 4500, rating: 4.3, reviews: 1434, stock: 27, days: 2, discount: 14, image: imgUrl("1560343090-f0409e92791a"), description: "Durable black leather formal uniform shoes." },
+  { id: "BM-PRD-00098", name: "Formal Leather Shoes", category: "Shoes & Footwear", brand: "Clarks", price: 22000, rating: 4.8, reviews: 1471, stock: 38, days: 2, discount: 7, image: imgUrl("1614252235316-8c857d38b5f4"), description: "Handcrafted genuine leather Oxford dress shoes." },
+  { id: "BM-PRD-00099", name: "Formal Slip-On Loafers", category: "Shoes & Footwear", brand: "Aldo", price: 18500, rating: 4.4, reviews: 1508, stock: 49, days: 4, discount: 9, image: imgUrl("1533867617858-e7b97e060509"), description: "Sleek leather slip-on loafers for office wear." },
+  { id: "BM-PRD-00100", name: "Casual Canvas Shoes", category: "Shoes & Footwear", brand: "Converse", price: 8500, rating: 4.6, reviews: 1545, stock: 12, days: 2, discount: 10, image: imgUrl("1607522370275-f14206abe5d3"), description: "High-top classic canvas lace-up sneakers." },
+
+  // 11. Bags & Luggage
+  { id: "BM-PRD-00101", name: "Travel Backpack 30L", category: "Bags & Luggage", brand: "Samsonite", price: 14500, rating: 4.8, reviews: 210, stock: 14, days: 3, discount: 10, image: imgUrl("1553062407-98eeb64c6a62"), description: "Spacious water-resistant travel backpack." },
+  { id: "BM-PRD-00102", name: "Laptop Backpack", category: "Bags & Luggage", brand: "Targus", price: 6500, rating: 4.5, reviews: 240, stock: 25, days: 2, discount: 12, image: imgUrl("1622560480605-d83c853bc5c3"), description: "Padded 15.6-inch laptop compartment backpack." },
+  { id: "BM-PRD-00103", name: "Leather Handbag Brown", category: "Bags & Luggage", brand: "Fossil", price: 18500, rating: 4.7, reviews: 270, stock: 36, days: 4, discount: 8, image: imgUrl("1584917865442-de89df76afd3"), description: "Genuine tote style brown leather handbag." },
+  { id: "BM-PRD-00104", name: "Crossbody Shoulder Bag", category: "Bags & Luggage", brand: "Michael Kors", price: 24000, rating: 4.6, reviews: 300, stock: 47, days: 2, discount: 15, image: imgUrl("1548036328-c9fa89d128fa"), description: "Elegant compact designer crossbody bag." },
+  { id: "BM-PRD-00105", name: "Trolley Suitcase 24 inch", category: "Bags & Luggage", brand: "American Tourister", price: 22000, rating: 4.8, reviews: 330, stock: 12, days: 3, discount: 10, image: imgUrl("1565026057447-ba90a3d07d6b"), description: "Hard shell 360-degree spinner wheel suitcase." },
+  { id: "BM-PRD-00106", name: "Duffel Gym Bag", category: "Bags & Luggage", brand: "Nike", price: 5800, rating: 4.4, reviews: 360, stock: 23, days: 2, discount: 5, image: imgUrl("1553062407-98eeb64c6a62?a"), description: "Durable sport duffel bag with shoe compartment." },
+  { id: "BM-PRD-00107", name: "School Backpack Blue", category: "Bags & Luggage", brand: "JanSport", price: 4500, rating: 4.3, reviews: 390, stock: 34, days: 2, discount: 14, image: imgUrl("1577733966973-d680bffd2e80"), description: "Classic lightweight school book bag." },
+  { id: "BM-PRD-00108", name: "Leather Wallet Men", category: "Bags & Luggage", brand: "Tommy Hilfiger", price: 3800, rating: 4.7, reviews: 420, stock: 45, days: 3, discount: 10, image: imgUrl("1627123424574-724758594e93"), description: "Bifold RFID blocking leather wallet." },
+  { id: "BM-PRD-00109", name: "Women Clutch Purse", category: "Bags & Luggage", brand: "Aldo", price: 6200, rating: 4.2, reviews: 450, stock: 10, days: 2, discount: 11, image: imgUrl("1566150476408-53565534aa25"), description: "Evening clutch purse with detachable chain strap." },
+  { id: "BM-PRD-00110", name: "Hiking Rucksack 50L", category: "Bags & Luggage", brand: "Quechua", price: 16800, rating: 4.9, reviews: 480, stock: 21, days: 5, discount: 6, image: imgUrl("1622560480605-d83c853bc5c3?a"), description: "Ergonomic mountain trekking and camping rucksack." },
+
+  // 12. Books & Stationery
+  { id: "BM-PRD-00111", name: "Hardcover Journal Notebook", category: "Books & Stationery", brand: "Moleskine", price: 2800, rating: 4.8, reviews: 150, stock: 25, days: 2, discount: 5, image: imgUrl("1544716278-ca5e3f4abd8c?a"), description: "Ruled hardcover notebook with thick acid-free paper." },
+  { id: "BM-PRD-00112", name: "Ballpoint Pen Set 10 Pack", category: "Books & Stationery", brand: "Parker", price: 3500, rating: 4.7, reviews: 180, stock: 36, days: 2, discount: 10, image: imgUrl("1583485088034-697b5bc54ccd"), description: "Smooth writing refillable ballpoint pens." },
+  { id: "BM-PRD-00113", name: "A4 Printing Paper 500 Sheets", category: "Books & Stationery", brand: "Double A", price: 1850, rating: 4.5, reviews: 210, stock: 47, days: 1, discount: 0, image: imgUrl("1586075010923-2dd4570fb338"), description: "80gsm high brightness multipurpose copier paper." },
+  { id: "BM-PRD-00114", name: "Colored Pencil Set 24 Pack", category: "Books & Stationery", brand: "Faber-Castell", price: 1450, rating: 4.9, reviews: 240, stock: 12, days: 2, discount: 12, image: imgUrl("1513542789411-b6a5d4f31634"), description: "Vibrant break-resistant coloring pencils." },
+  { id: "BM-PRD-00115", name: "Desk Organizer Mesh", category: "Books & Stationery", brand: "Deli", price: 1950, rating: 4.4, reviews: 270, stock: 23, days: 3, discount: 15, image: imgUrl("1506880018603-83d5b814b5a6"), description: "Multi-compartment metal mesh desk storage organizer." },
+  { id: "BM-PRD-00116", name: "Scientific Calculator", category: "Books & Stationery", brand: "Casio", price: 4200, rating: 4.9, reviews: 300, stock: 34, days: 2, discount: 8, image: imgUrl("1611162617213-7d7a39e9b1d7"), description: "Standard high school and university scientific calculator." },
+  { id: "BM-PRD-00117", name: "Highlighter Marker Set", category: "Books & Stationery", brand: "Stabilo", price: 1250, rating: 4.6, reviews: 330, stock: 45, days: 2, discount: 10, image: imgUrl("1513542789411-b6a5d4f31634?a"), description: "Chisel tip pastel and neon highlighter markers." },
+  { id: "BM-PRD-00118", name: "Watercolor Paint Set", category: "Books & Stationery", brand: "Winsor & Newton", price: 5800, rating: 4.8, reviews: 360, stock: 10, days: 4, discount: 7, image: imgUrl("1579783900882-c0d3dad7b119"), description: "Artist grade watercolor paint pan set with brush." },
+  { id: "BM-PRD-00119", name: "Spiral Sketchbook A4", category: "Books & Stationery", brand: "Canson", price: 1650, rating: 4.5, reviews: 390, stock: 21, days: 2, discount: 10, image: imgUrl("1544716278-ca5e3f4abd8c?b"), description: "Heavyweight drawing paper sketchbook for artists." },
+  { id: "BM-PRD-00120", name: "Sticky Notes 10 Pads", category: "Books & Stationery", brand: "3M Post-it", price: 950, rating: 4.7, reviews: 420, stock: 32, days: 1, discount: 5, image: imgUrl("1586075010923-2dd4570fb338?a"), description: "Self-adhesive sticky memo note pads." },
+
+  // 13. Toys & Kids
+  { id: "BM-PRD-00121", name: "Remote Control Racing Car", category: "Toys & Kids", brand: "Hot Wheels", price: 3499, rating: 4.6, reviews: 180, stock: 15, days: 2, discount: 10, image: imgUrl("1594787318286-3d835c1d207f"), description: "High speed electric RC drift racing car toy." },
+  { id: "BM-PRD-00122", name: "Building Blocks Set 500Pcs", category: "Toys & Kids", brand: "LEGO", price: 8500, rating: 4.9, reviews: 220, stock: 26, days: 3, discount: 5, image: imgUrl("1585366119957-e9730b6d0f60"), description: "Creative brick building set for kids." },
+  { id: "BM-PRD-00123", name: "Plush Teddy Bear Soft Toy", category: "Toys & Kids", brand: "Hamleys", price: 2200, rating: 4.8, reviews: 260, stock: 37, days: 2, discount: 12, image: imgUrl("1559454403-b8fb88521f11"), description: "Ultra soft cuddly brown teddy bear toy." },
+  { id: "BM-PRD-00124", name: "Doll House Playset", category: "Toys & Kids", brand: "Barbie", price: 12500, rating: 4.7, reviews: 300, stock: 48, days: 4, discount: 8, image: imgUrl("1566576721346-d4a3b4eaeb55"), description: "Multi-story miniature doll house with furniture." },
+  { id: "BM-PRD-00125", name: "Educational Learning Tablet Toy", category: "Toys & Kids", brand: "Fisher-Price", price: 2800, rating: 4.3, reviews: 340, stock: 13, days: 2, discount: 15, image: imgUrl("1515488042361-ee00e0ddd4e4"), description: "Interactive audio learning tablet for toddlers." },
+  { id: "BM-PRD-00126", name: "3-Wheel Kids Scooter", category: "Toys & Kids", brand: "Micro Scooter", price: 9500, rating: 4.8, reviews: 380, stock: 24, days: 3, discount: 10, image: imgUrl("1597405493248-18e49635b750"), description: "Lean-to-steer adjustable height kids scooter." },
+  { id: "BM-PRD-00127", name: "Wooden Jigsaw Puzzle 100Pcs", category: "Toys & Kids", brand: "Melissa & Doug", price: 1450, rating: 4.5, reviews: 420, stock: 35, days: 2, discount: 10, image: imgUrl("1618842676086-26d691e84a27"), description: "Non-toxic wooden jigsaw puzzle for kids." },
+  { id: "BM-PRD-00128", name: "Doctor Playset Kit", category: "Toys & Kids", brand: "Play-Doh", price: 1850, rating: 4.4, reviews: 460, stock: 46, days: 2, discount: 14, image: imgUrl("1596461404969-9ae70f2830c1"), description: "Pretend doctor roleplay suitcase toy." },
+  { id: "BM-PRD-00129", name: "Action Figure Hero", category: "Toys & Kids", brand: "Hasbro", price: 2950, rating: 4.6, reviews: 500, stock: 11, days: 3, discount: 5, image: imgUrl("1608889825205-eebdb9fc5806"), description: "Poseable superhero collectible action figure." },
+  { id: "BM-PRD-00130", name: "Baby Musical Play Mat", category: "Toys & Kids", brand: "Chicco", price: 4200, rating: 4.7, reviews: 540, stock: 22, days: 2, discount: 9, image: imgUrl("1515488042361-ee00e0ddd4e4?a"), description: "Padded floor gym activity play mat with piano." },
+
+  // 14. Sports & Fitness
+  { id: "BM-PRD-00131", name: "Football Match Ball Size 5", category: "Sports & Fitness", brand: "Adidas", price: 4500, rating: 4.8, reviews: 200, stock: 14, days: 2, discount: 10, image: imgUrl("1614632537190-23e4146777db"), description: "Official size 5 durable synthetic leather football." },
+  { id: "BM-PRD-00132", name: "Basketball Indoor Outdoor", category: "Sports & Fitness", brand: "Spalding", price: 3800, rating: 4.7, reviews: 230, stock: 25, days: 3, discount: 8, image: imgUrl("1519861531473-9200262188bf"), description: "Deep channel grip rubber composite basketball." },
+  { id: "BM-PRD-00133", name: "Badminton Racket Pair", category: "Sports & Fitness", brand: "Yonex", price: 6200, rating: 4.6, reviews: 260, stock: 36, days: 2, discount: 12, image: imgUrl("1626224583764-f87db24ac4ea"), description: "Lightweight aluminum frame badminton racket set." },
+  { id: "BM-PRD-00134", name: "Yoga Mat 6mm Non-Slip", category: "Sports & Fitness", brand: "Lululemon", price: 3200, rating: 4.8, reviews: 290, stock: 47, days: 2, discount: 15, image: imgUrl("1544367567-0f2fcb009e0b"), description: "Eco-friendly non-slip exercise yoga mat with strap." },
+  { id: "BM-PRD-00135", name: "Dumbbells Set 10kg Pair", category: "Sports & Fitness", brand: "Decathlon", price: 8500, rating: 4.9, reviews: 320, stock: 12, days: 4, discount: 5, image: imgUrl("1583454110551-21f2fa2afe61"), description: "Rubber hex dumbbells for home gym workouts." },
+  { id: "BM-PRD-00136", name: "Cricket Bat English Willow", category: "Sports & Fitness", brand: "CA", price: 18500, rating: 4.7, reviews: 350, stock: 23, days: 3, discount: 10, image: imgUrl("1531415074968-036ba1b575da"), description: "Grade 1 English willow professional cricket bat." },
+  { id: "BM-PRD-00137", name: "Resistance Exercise Bands", category: "Sports & Fitness", brand: "TRX", price: 1850, rating: 4.5, reviews: 380, stock: 34, days: 2, discount: 14, image: imgUrl("1598289431512-b97b0917affc"), description: "Set of 5 elastic workout loop resistance bands." },
+  { id: "BM-PRD-00138", name: "Speed Jump Rope", category: "Sports & Fitness", brand: "Nike", price: 1250, rating: 4.4, reviews: 410, stock: 45, days: 2, discount: 10, image: imgUrl("1591258370814-01609b341790"), description: "Tangle-free adjustable speed skipping rope." },
+  { id: "BM-PRD-00139", name: "Table Tennis Racket Kit", category: "Sports & Fitness", brand: "Butterfly", price: 2950, rating: 4.6, reviews: 440, stock: 10, days: 2, discount: 7, image: imgUrl("1534158914592-062992fbe900"), description: "Ping pong paddles set with 3 training balls." },
+  { id: "BM-PRD-00140", name: "Insulated Sports Water Bottle 1L", category: "Sports & Fitness", brand: "Hydro Flask", price: 3400, rating: 4.9, reviews: 470, stock: 21, days: 2, discount: 10, image: imgUrl("1602143407151-7111542de6e8"), description: "Double wall vacuum stainless steel water bottle." },
+
+  // 15. Home & Living
+  { id: "BM-PRD-00141", name: "Cotton Bedsheet King Size", category: "Home & Living", brand: "ChenOne", price: 4200, rating: 4.6, reviews: 190, stock: 15, days: 2, discount: 10, image: imgUrl("1522771739844-6a9f6d5f14af"), description: "100% pure cotton printed king bed sheet with pillow covers." },
+  { id: "BM-PRD-00142", name: "Memory Foam Pillow", category: "Home & Living", brand: "Master MoltyFoam", price: 3800, rating: 4.8, reviews: 220, stock: 26, days: 3, discount: 8, image: imgUrl("1584100936595-c0654b55a2e2"), description: "Ergonomic cervical neck support memory foam pillow." },
+  { id: "BM-PRD-00143", name: "Microfiber Bath Towel", category: "Home & Living", brand: "Gul Ahmed", price: 1650, rating: 4.5, reviews: 250, stock: 37, days: 2, discount: 12, image: imgUrl("1616627547584-bf28cee262db"), description: "Ultra absorbent soft microfiber bath towel." },
+  { id: "BM-PRD-00144", name: "Blackout Window Curtains", category: "Home & Living", brand: "IKEA", price: 4950, rating: 4.4, reviews: 280, stock: 48, days: 4, discount: 15, image: imgUrl("1513694203232-719a280e022f"), description: "Thermal insulated noise reducing window curtain pair." },
+  { id: "BM-PRD-00145", name: "Decorative Wall Clock", category: "Home & Living", brand: "Seiko", price: 2800, rating: 4.7, reviews: 310, stock: 13, days: 2, discount: 10, image: imgUrl("1563861826100-9cb868fdbe1c"), description: "Modern silent sweep quartz analog wall clock." },
+  { id: "BM-PRD-00146", name: "LED Floor Lamp", category: "Home & Living", brand: "Philips", price: 8900, rating: 4.6, reviews: 340, stock: 24, days: 3, discount: 9, image: imgUrl("1507473885765-e6ed057f782c"), description: "Standing corner floor lamp for living room decor." },
+  { id: "BM-PRD-00147", name: "Area Rug Carpet", category: "Home & Living", brand: "Habitt", price: 12500, rating: 4.8, reviews: 370, stock: 35, days: 2, discount: 6, image: imgUrl("1600121848594-d8644e57abab"), description: "Soft bohemian geometric living room area rug." },
+  { id: "BM-PRD-00148", name: "Aroma Essential Oil Diffuser", category: "Home & Living", brand: "Miniso", price: 2950, rating: 4.3, reviews: 400, stock: 46, days: 2, discount: 14, image: imgUrl("1608571423902-eed4a5ad8108"), description: "Ultrasonic cool mist humidifier and aroma diffuser." },
+  { id: "BM-PRD-00149", name: "Laundry Basket Foldable", category: "Home & Living", brand: "IKEA", price: 1450, rating: 4.5, reviews: 430, stock: 11, days: 2, discount: 10, image: imgUrl("1584622650111-993a426fbf0a"), description: "Waterproof canvas collapsible clothes laundry hamper." },
+  { id: "BM-PRD-00150", name: "Wall Art Painting Canvas", category: "Home & Living", brand: "Urban Arts", price: 3500, rating: 4.7, reviews: 460, stock: 22, days: 3, discount: 10, image: imgUrl("1579783900882-c0d3dad7b119?a"), description: "Abstract framed canvas print for home wall decor." },
+
+  // 16. Furniture
+  { id: "BM-PRD-00151", name: "Modern Fabric Sofa 3 Seater", category: "Furniture", brand: "Habitt", price: 65000, rating: 4.7, reviews: 110, stock: 8, days: 5, discount: 10, image: imgUrl("1555041469-a586c61ea9bc"), description: "Comfortable cushioned 3-seater living room sofa." },
+  { id: "BM-PRD-00152", name: "Ergonomic Office Chair", category: "Furniture", brand: "Interwood", price: 22000, rating: 4.8, reviews: 140, stock: 19, days: 3, discount: 8, image: imgUrl("1580481072645-022f9a6d1294"), description: "High-back mesh ergonomic desk chair with lumbar support." },
+  { id: "BM-PRD-00153", name: "Wooden Dining Table 6 Seater", category: "Furniture", brand: "Interwood", price: 85000, rating: 4.9, reviews: 170, stock: 30, days: 6, discount: 5, image: imgUrl("1617806118233-18e1de247200"), description: "Solid oak wood dining room table set." },
+  { id: "BM-PRD-00154", name: "Wooden Coffee Table", category: "Furniture", brand: "Habitt", price: 14500, rating: 4.5, reviews: 200, stock: 41, days: 3, discount: 12, image: imgUrl("1533090161767-e6ffed986c88"), description: "Minimalist center coffee table with storage shelf." },
+  { id: "BM-PRD-00155", name: "King Size Wooden Bed Frame", category: "Furniture", brand: "ChenOne Home", price: 95000, rating: 4.8, reviews: 230, stock: 6, days: 7, discount: 10, image: imgUrl("1505693416388-ac5ce068fe85"), description: "Solid wood king bed frame with padded headboard." },
+  { id: "BM-PRD-00156", name: "Study Desk Table", category: "Furniture", brand: "IKEA", price: 16800, rating: 4.4, reviews: 260, stock: 17, days: 2, discount: 15, image: imgUrl("1518455027359-f3f8164ba6bd"), description: "Compact computer study writing desk with drawer." },
+  { id: "BM-PRD-00157", name: "Bookshelf 5 Tier Wood", category: "Furniture", brand: "Habitt", price: 12500, rating: 4.6, reviews: 290, stock: 28, days: 4, discount: 10, image: imgUrl("1594620302200-9a762244a156"), description: "Open vertical standing 5-tier book display shelf." },
+  { id: "BM-PRD-00158", name: "Wooden TV Console Unit", category: "Furniture", brand: "Interwood", price: 28000, rating: 4.7, reviews: 320, stock: 39, days: 5, discount: 7, image: imgUrl("1607400201889-565b1ee75f8e"), description: "Modern entertainment cabinet TV stand unit." },
+  { id: "BM-PRD-00159", name: "Recliner Armchair Leather", category: "Furniture", brand: "ChenOne Home", price: 42000, rating: 4.9, reviews: 350, stock: 10, days: 4, discount: 9, image: imgUrl("1586023492125-27b2c045efd7"), description: "Adjustable single seater leather lounge recliner chair." },
+  { id: "BM-PRD-00160", name: "Shoe Cabinet Organizer", category: "Furniture", brand: "IKEA", price: 11500, rating: 4.3, reviews: 380, stock: 21, days: 3, discount: 14, image: imgUrl("1595428774223-ef52624120d2"), description: "Wooden entryway shoe storage rack cabinet." },
+
+  // 17. Kitchen & Dining
+  { id: "BM-PRD-00161", name: "Non-Stick Frying Pan 28cm", category: "Kitchen & Dining", brand: "Tefal", price: 3800, rating: 4.7, reviews: 210, stock: 15, days: 2, discount: 10, image: imgUrl("1584269600464-37b1b58a9fe7"), description: "Granite coated non-stick frying pan." },
+  { id: "BM-PRD-00162", name: "Stainless Steel Cookware Set", category: "Kitchen & Dining", brand: "Prestige", price: 18500, rating: 4.8, reviews: 240, stock: 26, days: 3, discount: 8, image: imgUrl("1583947215259-38e31be8751f"), description: "10-piece pots and pans cookware set." },
+  { id: "BM-PRD-00163", name: "Chef Kitchen Knife Set 6Pcs", category: "Kitchen & Dining", brand: "Tramontina", price: 4500, rating: 4.6, reviews: 270, stock: 37, days: 2, discount: 12, image: imgUrl("1593618998160-e34014e67546"), description: "High carbon stainless steel kitchen knife block." },
+  { id: "BM-PRD-00164", name: "Dinnerware Set 24Pcs Ceramic", category: "Kitchen & Dining", brand: "Luminarc", price: 12500, rating: 4.9, reviews: 300, stock: 48, days: 3, discount: 5, image: imgUrl("1610701596007-11502861dcfa"), description: "Elegant ceramic plates and bowls dinner set." },
+  { id: "BM-PRD-00165", name: "Glass Water Pitcher 1.5L", category: "Kitchen & Dining", brand: "Pyrex", price: 1850, rating: 4.4, reviews: 330, stock: 13, days: 2, discount: 15, image: imgUrl("1513558161293-cdaf765ed2fd"), description: "Heat resistant glass pitcher with stainless steel lid." },
+  { id: "BM-PRD-00166", name: "Electric Food Blender 1.5L", category: "Kitchen & Dining", brand: "Anex", price: 6800, rating: 4.5, reviews: 360, stock: 24, days: 2, discount: 10, image: imgUrl("1570222094114-d054a817e56b"), description: "Multi-function smoothie blender and dry grinder." },
+  { id: "BM-PRD-00167", name: "Wooden Cutting Chopping Board", category: "Kitchen & Dining", brand: "IKEA", price: 1650, rating: 4.7, reviews: 390, stock: 35, days: 2, discount: 10, image: imgUrl("1590794056226-77ef3a6c474e"), description: "Thick natural bamboo chopping board." },
+  { id: "BM-PRD-00168", name: "Coffee Mug Ceramic 400ml", category: "Kitchen & Dining", brand: "Miniso", price: 850, rating: 4.6, reviews: 420, stock: 46, days: 1, discount: 5, image: imgUrl("1514432324607-a09d9b4aefdd"), description: "Minimalist ceramic tea and coffee mug." },
+  { id: "BM-PRD-00169", name: "Air Tight Food Storage Containers", category: "Kitchen & Dining", brand: "Lock & Lock", price: 3200, rating: 4.8, reviews: 450, stock: 11, days: 2, discount: 14, image: imgUrl("1610701596007-11502861dcfa?a"), description: "BPA-free plastic leakproof food container set." },
+  { id: "BM-PRD-00170", name: "Stainless Steel Cutlery Set", category: "Kitchen & Dining", brand: "Target", price: 2950, rating: 4.3, reviews: 480, stock: 22, days: 2, discount: 10, image: imgUrl("1584269600464-37b1b58a9fe7?a"), description: "24-piece spoons, forks and knives flatware set." },
+
+  // 18. Home Appliances
+  { id: "BM-PRD-00171", name: "Double Door Refrigerator 300L", category: "Home Appliances", brand: "Dawlance", price: 115000, rating: 4.8, reviews: 310, stock: 7, days: 4, discount: 8, image: imgUrl("1584992236310-6edddc08acff"), description: "Inverter frost-free double door refrigerator." },
+  { id: "BM-PRD-00172", name: "Front Load Washing Machine 8kg", category: "Home Appliances", brand: "Haier", price: 98000, rating: 4.7, reviews: 340, stock: 18, days: 5, discount: 10, image: imgUrl("1626806787461-102c1bfaaea1"), description: "Automatic energy efficient front loading washing machine." },
+  { id: "BM-PRD-00173", name: "Microwave Oven 23L", category: "Home Appliances", brand: "Kenwood", price: 24500, rating: 4.6, reviews: 370, stock: 29, days: 2, discount: 12, image: imgUrl("1574269909862-7e1d70bb8078"), description: "Digital solo microwave oven with defrost function." },
+  { id: "BM-PRD-00174", name: "Inverter Split Air Conditioner 1.5 Ton", category: "Home Appliances", brand: "Gree", price: 145000, rating: 4.9, reviews: 400, stock: 40, days: 3, discount: 5, image: imgUrl("1621905251189-08b45d6a269e"), description: "DC Inverter heat & cool wall split AC." },
+  { id: "BM-PRD-00175", name: "Robotic Vacuum Cleaner", category: "Home Appliances", brand: "Xiaomi", price: 58000, rating: 4.8, reviews: 430, stock: 11, days: 2, discount: 10, image: imgUrl("1558317374-067fb5f30001"), description: "Smart automated floor sweeper and mop robot." },
+  { id: "BM-PRD-00176", name: "Electric Air Fryer 4.5L", category: "Home Appliances", brand: "Philips", price: 32000, rating: 4.9, reviews: 460, stock: 22, days: 2, discount: 15, image: imgUrl("1556911220-e15b29be8c8f"), description: "Oil-free rapid air cooking technology air fryer." },
+  { id: "BM-PRD-00177", name: "Electric Water Kettle 1.7L", category: "Home Appliances", brand: "Westpoint", price: 3500, rating: 4.5, reviews: 490, stock: 33, days: 1, discount: 10, image: imgUrl("1594212699903-ec8a3eca50f6"), description: "Fast boiling stainless steel cordless kettle." },
+  { id: "BM-PRD-00178", name: "Steam Clothes Iron", category: "Home Appliances", brand: "Panasonic", price: 4800, rating: 4.4, reviews: 520, stock: 44, days: 2, discount: 14, image: imgUrl("1489274495757-95c7c837b101"), description: "Non-stick ceramic soleplate steam iron." },
+  { id: "BM-PRD-00179", name: "Pedestal Standing Fan 16 inch", category: "Home Appliances", brand: "Royal Fans", price: 8500, rating: 4.3, reviews: 550, stock: 10, days: 2, discount: 10, image: imgUrl("1618961734760-466979ce35b0"), description: "High speed quiet copper motor standing pedestal fan." },
+  { id: "BM-PRD-00180", name: "Water Dispenser Hot & Cold", category: "Home Appliances", brand: "Orient", price: 29500, rating: 4.6, reviews: 580, stock: 21, days: 3, discount: 7, image: imgUrl("1544816155-12df9643f363"), description: "3-tap cabinet bottom loading water dispenser." },
+
+  // 19. Beauty & Personal Care
+  { id: "BM-PRD-00181", name: "Matte Lipstick Velvet", category: "Beauty & Personal Care", brand: "Maybelline", price: 1850, rating: 4.7, reviews: 410, stock: 15, days: 2, discount: 10, image: imgUrl("1586495777744-4413f21062fa"), description: "Long-lasting highly pigmented matte lipstick." },
+  { id: "BM-PRD-00182", name: "Eyeshadow Palette 18 Colors", category: "Beauty & Personal Care", brand: "Huda Beauty", price: 6500, rating: 4.9, reviews: 440, stock: 26, days: 3, discount: 8, image: imgUrl("1512496015851-a90fb38ba796"), description: "Versatile shimmer and matte powder eyeshadow palette." },
+  { id: "BM-PRD-00183", name: "Liquid Foundation Makeup", category: "Beauty & Personal Care", brand: "L'Oreal", price: 2950, rating: 4.6, reviews: 470, stock: 37, days: 2, discount: 12, image: imgUrl("1522337360788-8b13dee7a37e"), description: "Full coverage lightweight liquid face foundation." },
+  { id: "BM-PRD-00184", name: "Hydrating Facial Moisturizer", category: "Beauty & Personal Care", brand: "CeraVe", price: 3800, rating: 4.8, reviews: 500, stock: 48, days: 2, discount: 5, image: imgUrl("1556228720-195a672e8a03"), description: "Daily face moisturizing lotion with hyaluronic acid." },
+  { id: "BM-PRD-00185", name: "Hair Dryer 2000W Professional", category: "Beauty & Personal Care", brand: "Remington", price: 5800, rating: 4.5, reviews: 530, stock: 13, days: 2, discount: 15, image: imgUrl("1522337094846-8a83858c3d68"), description: "Ionic fast-drying salon hair dryer blow gun." },
+  { id: "BM-PRD-00186", name: "Ceramic Hair Straightener", category: "Beauty & Personal Care", brand: "Philips", price: 7200, rating: 4.7, reviews: 560, stock: 24, days: 3, discount: 10, image: imgUrl("1560066984-138dadb4c035"), description: "Smooth ceramic heating plates flat iron." },
+  { id: "BM-PRD-00187", name: "Shampoo Bottle 400ml", category: "Beauty & Personal Care", brand: "Sunsilk", price: 850, rating: 4.4, reviews: 590, stock: 35, days: 1, discount: 0, image: imgUrl("1535585209827-a15fcdbc4c2d"), description: "Nourishing daily hair shampoo for shine and volume." },
+  { id: "BM-PRD-00188", name: "Perfume Eau De Parfum 100ml", category: "Beauty & Personal Care", brand: "Junaid Jamshed", price: 4500, rating: 4.8, reviews: 620, stock: 46, days: 2, discount: 10, image: imgUrl("1541643600914-78b084683601"), description: "Long-lasting luxury fragrance perfume spray." },
+  { id: "BM-PRD-00189", name: "Sunscreen Gel SPF 50", category: "Beauty & Personal Care", brand: "Neutrogena", price: 2200, rating: 4.7, reviews: 650, stock: 11, days: 2, discount: 10, image: imgUrl("1598440947619-2c35fc9aa908"), description: "Broad spectrum non-greasy UV protection sunscreen." },
+  { id: "BM-PRD-00190", name: "Electric Beard Trimmer", category: "Beauty & Personal Care", brand: "Panasonic", price: 4200, rating: 4.6, reviews: 680, stock: 22, days: 2, discount: 12, image: imgUrl("1621607512214-68297480165e"), description: "Cordless men's grooming beard and hair trimmer." },
+
+  // 20. Groceries & Essentials
+  { id: "BM-PRD-00191", name: "Basmati Rice 5kg Package", category: "Groceries & Essentials", brand: "Guard", price: 2450, rating: 4.8, reviews: 500, stock: 40, days: 1, discount: 5, image: imgUrl("1586201375761-83865001e8ac"), description: "Long grain aromatic super basmati rice." },
+  { id: "BM-PRD-00192", name: "Cooking Oil 5 Litre Bottle", category: "Groceries & Essentials", brand: "Dalda", price: 2850, rating: 4.7, reviews: 530, stock: 50, days: 1, discount: 0, image: imgUrl("1474979266404-7eaacbcd87c5"), description: "Pure refined cooking oil bottle." },
+  { id: "BM-PRD-00193", name: "Whole Wheat Atta Flour 10kg", category: "Groceries & Essentials", brand: "BakeParlor", price: 1450, rating: 4.6, reviews: 560, stock: 60, days: 1, discount: 0, image: imgUrl("1509440159596-0249088772ff"), description: "100% pure stone ground chakki wheat flour bag." },
+  { id: "BM-PRD-00194", name: "White Refined Sugar 1kg", category: "Groceries & Essentials", brand: "Refined", price: 160, rating: 4.5, reviews: 590, stock: 80, days: 1, discount: 0, image: imgUrl("1581441363689-1f3c3c414635"), description: "Fine crystal white refined table sugar." },
+  { id: "BM-PRD-00195", name: "Black Tea 900g Pack", category: "Groceries & Essentials", brand: "Tapal", price: 1350, rating: 4.9, reviews: 620, stock: 35, days: 1, discount: 5, image: imgUrl("1576092768241-dec231879fc3"), description: "Strong aromatic black tea loose leaf blend." },
+  { id: "BM-PRD-00196", name: "Instant Coffee Jar 200g", category: "Groceries & Essentials", brand: "Nescafe", price: 1850, rating: 4.8, reviews: 650, stock: 25, days: 2, discount: 8, image: imgUrl("1514432324607-a09d9b4aefdd?a"), description: "100% pure instant dark roast coffee granules." },
+  { id: "BM-PRD-00197", name: "Full Cream Milk 1 Litre Box", category: "Groceries & Essentials", brand: "Olper's", price: 290, rating: 4.7, reviews: 680, stock: 90, days: 1, discount: 0, image: imgUrl("1563636619-e9143da7973b"), description: "UHT processed wholesome full cream milk." },
+  { id: "BM-PRD-00198", name: "Toilet Soap Bar 4 Pack", category: "Groceries & Essentials", brand: "Lux", price: 420, rating: 4.5, reviews: 710, stock: 70, days: 1, discount: 0, image: imgUrl("1607006344380-b6775a0824a7"), description: "Fragrant moisturizing bath soap bar pack." },
+  { id: "BM-PRD-00199", name: "Washing Powder Detergent 2kg", category: "Groceries & Essentials", brand: "Surf Excel", price: 1250, rating: 4.8, reviews: 740, stock: 45, days: 1, discount: 5, image: imgUrl("1585832770485-e68a5fc88280"), description: "Stain remover laundry washing powder." },
+  { id: "BM-PRD-00200", name: "Dishwashing Liquid Gel 500ml", category: "Groceries & Essentials", brand: "Lemon Max", price: 350, rating: 4.6, reviews: 770, stock: 55, days: 1, discount: 0, image: imgUrl("1585832770485-e68a5fc88280?a"), description: "Grease cutting lemon dishwashing liquid." }
+];
+
+// Assign deterministic Sellers from the 100 SELLERS pool
+const DATA = {
+  categories: CATEGORIES_LIST.map(cat => [cat, cat.toLowerCase().replace(/[^a-z0-9]/g, '')]),
+  products: PRODUCTS_DATA.map((p, index) => {
+    const seller = SELLERS[index % SELLERS.length];
+    return {
+      ...p,
+      sellerId: seller.id,
+      sellerName: seller.name
+    };
+  })
+};
+
+// Global App State with LocalStorage Persistence
+let cart = JSON.parse(localStorage.getItem('bm_cart')) || [];
+let wishlist = JSON.parse(localStorage.getItem('bm_wishlist')) || [];
+let account = JSON.parse(localStorage.getItem('bm_account')) || { name: '', email: '' };
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+  initCategories();
+  renderProducts();
+  updateCounters();
+  loadAccountData();
+});
+
+function saveState() {
+  localStorage.setItem('bm_cart', JSON.stringify(cart));
+  localStorage.setItem('bm_wishlist', JSON.stringify(wishlist));
+  localStorage.setItem('bm_account', JSON.stringify(account));
+  updateCounters();
+}
+
+function updateCounters() {
+  document.getElementById('cartCount').textContent = cart.reduce((acc, item) => acc + item.qty, 0);
+  document.getElementById('wishCount').textContent = wishlist.length;
+}
+
+function initCategories() {
+  const catContainer = document.getElementById('categories');
+  const catFilter = document.getElementById('categoryFilter');
+  
+  catContainer.innerHTML = '';
+  catFilter.innerHTML = '<option value="">All Categories</option>';
+
+  DATA.categories.forEach(([catName]) => {
+    // Category Cards
+    const catBtn = document.createElement('button');
+    catBtn.className = 'cat';
+    catBtn.textContent = catName;
+    catBtn.onclick = () => {
+      document.getElementById('categoryFilter').value = catName;
+      renderProducts();
+      document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+    };
+    catContainer.appendChild(catBtn);
+
+    // Dropdown options
+    const opt = document.createElement('option');
+    opt.value = catName;
+    opt.textContent = catName;
+    catFilter.appendChild(opt);
+  });
+}
+
+function renderProducts(list = DATA.products) {
+  const catVal = document.getElementById('categoryFilter').value;
+  const sortVal = document.getElementById('sortFilter').value;
+  const searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+
+  let filtered = list;
+
+  if (catVal) {
+    filtered = filtered.filter(p => p.category === catVal);
+  }
+
+  if (searchQuery) {
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(searchQuery) ||
+      p.brand.toLowerCase().includes(searchQuery) ||
+      p.category.toLowerCase().includes(searchQuery) ||
+      p.sellerName.toLowerCase().includes(searchQuery)
+    );
+  }
+
+  // Sorting logic
+  let sorted = [...filtered];
+  if (sortVal === 'low') sorted.sort((a, b) => a.price - b.price);
+  if (sortVal === 'high') sorted.sort((a, b) => b.price - a.price);
+  if (sortVal === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+
+  document.getElementById('resultCount').textContent = `${sorted.length} products`;
+  const container = document.getElementById('products');
+
+  if (sorted.length === 0) {
+    container.innerHTML = `<div class="empty" style="grid-column: 1/-1;">No products found matching your search.</div>`;
+    return;
+  }
+
+  container.innerHTML = sorted.map(p => {
+    const isWish = wishlist.some(id => id === p.id);
+    return `
+      <div class="card" onclick="openProductDetail('${p.id}')">
+        <div class="pic">
+          ${p.discount ? `<span class="discount">${p.discount}% OFF</span>` : ''}
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="info">
+          <div class="brand">${p.brand}</div>
+          <div class="name">${p.name}</div>
+          <div class="rating">★ ${p.rating} (${p.reviews})</div>
+          <div class="price">Rs. ${p.price.toLocaleString()}</div>
+          <div class="stock">In Stock (${p.stock})</div>
+          <div class="delivery">Delivery in ${p.days} days</div>
+          <button class="wishlistBtn ${isWish ? 'active' : ''}" onclick="event.stopPropagation(); toggleWishlist('${p.id}')">
+            ${isWish ? '♥ Wishlisted' : '♡ Add to Wishlist'}
+          </button>
+          <button class="add" onclick="event.stopPropagation(); addToCart('${p.id}')">Add to Cart</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function searchProducts() {
+  renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+
+function clearFilters() {
+  document.getElementById('categoryFilter').value = '';
+  document.getElementById('sortFilter').value = 'recommended';
+  document.getElementById('searchInput').value = '';
+  renderProducts();
+}
+
+// Cart Management
+function addToCart(productId) {
+  const product = DATA.products.find(p => p.id === productId);
+  if (!product) return;
+  const existing = cart.find(item => item.id === productId);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  saveState();
+  openCart();
+}
+
+function updateQty(productId, delta) {
+  const item = cart.find(i => i.id === productId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    cart = cart.filter(i => i.id !== productId);
+  }
+  saveState();
+  renderCart();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(i => i.id !== productId);
+  saveState();
+  renderCart();
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cartDrawer').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty">Your cart is empty.</div>';
+    document.getElementById('subtotal').textContent = 'Rs. 0';
+    document.getElementById('cartDelivery').textContent = 'Rs. 0';
+    document.getElementById('cartTotal').textContent = 'Rs. 0';
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cartItem">
+      <img src="${item.image}" alt="${item.name}">
+      <div>
+        <div style="font-weight:800;font-size:14px">${item.name}</div>
+        <div style="color:var(--orange);font-weight:800;margin-top:4px">Rs. ${item.price.toLocaleString()}</div>
+        <div class="qty">
+          <button onclick="updateQty('${item.id}', -1)">-</button>
+          <span><b>${item.qty}</b></span>
+          <button onclick="updateQty('${item.id}', 1)">+</button>
+        </div>
+      </div>
+      <button class="remove" onclick="removeFromCart('${item.id}')">✕</button>
+    </div>
+  `).join('');
+
+  const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+  const delivery = subtotal > 0 ? 199 : 0;
+  document.getElementById('subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+  document.getElementById('cartDelivery').textContent = `Rs. ${delivery}`;
+  document.getElementById('cartTotal').textContent = `Rs. ${(subtotal + delivery).toLocaleString()}`;
+}
+
+// Wishlist
+function toggleWishlist(productId) {
+  const idx = wishlist.indexOf(productId);
+  if (idx > -1) {
+    wishlist.splice(idx, 1);
+  } else {
+    wishlist.push(productId);
+  }
+  saveState();
+  renderProducts();
+  if (document.getElementById('wishlistModal').classList.contains('show')) {
+    renderWishlist();
+  }
+}
+
+function openWishlist() {
+  renderWishlist();
+  openModal('wishlistModal');
+}
+
+function renderWishlist() {
+  const container = document.getElementById('wishlistItems');
+  const items = DATA.products.filter(p => wishlist.includes(p.id));
+  if (items.length === 0) {
+    container.innerHTML = '<div class="empty">Your wishlist is empty.</div>';
+    return;
+  }
+  container.innerHTML = items.map(p => `
+    <div class="cartItem">
+      <img src="${p.image}" alt="${p.name}">
+      <div>
+        <div style="font-weight:800">${p.name}</div>
+        <div style="color:var(--orange);font-weight:800">Rs. ${p.price.toLocaleString()}</div>
+      </div>
+      <div>
+        <button class="primary" style="border-radius:6px;padding:6px 12px;font-size:12px;" onclick="addToCart('${p.id}')">Add to Cart</button>
+        <button class="remove" style="margin-left:8px;" onclick="toggleWishlist('${p.id}')">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Modals Setup
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+// Product Details Modal
+function openProductDetail(productId) {
+  const p = DATA.products.find(item => item.id === productId);
+  if (!p) return;
+  const isWish = wishlist.includes(p.id);
+
+  document.getElementById('productDetail').innerHTML = `
+    <div class="detail">
+      <div>
+        <img src="${p.image}" alt="${p.name}">
+      </div>
+      <div>
+        <div class="brand">${p.brand}</div>
+        <h2 style="margin:8px 0">${p.name}</h2>
+        <div class="rating">★ ${p.rating} (${p.reviews} customer reviews)</div>
+        <div class="price" style="font-size:26px;margin:14px 0">Rs. ${p.price.toLocaleString()}</div>
+        <p style="color:#555;line-height:1.5">${p.description}</p>
+        <div class="meta">
+          <div><b>Category:</b> ${p.category}</div>
+          <div><b>Stock Status:</b> ${p.stock} units available</div>
+          <div><b>Estimated Delivery:</b> ${p.days} Business Days</div>
+          <div><b>Seller:</b> <button class="sellerLink" onclick="openSellerModal('${p.sellerId}')">${p.sellerName} (${p.sellerId})</button></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <button class="primary" style="flex:1;border-radius:8px" onclick="addToCart('${p.id}'); closeModal('productModal');">Add to Cart</button>
+          <button class="wishlistBtn ${isWish ? 'active' : ''}" style="width:auto;margin:0" onclick="toggleWishlist('${p.id}'); openProductDetail('${p.id}')">
+            ${isWish ? '♥ Wishlisted' : '♡ Wishlist'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  openModal('productModal');
+}
+
+// Seller Modal
+function openSellerModal(sellerId) {
+  const sellerProducts = DATA.products.filter(p => p.sellerId === sellerId);
+  const sellerName = sellerProducts[0] ? sellerProducts[0].sellerName : 'Marketplace Seller';
+
+  document.getElementById('sellerHeading').textContent = `${sellerName} (${sellerId})`;
+  document.getElementById('sellerDetail').innerHTML = `
+    <p style="color:#666">Browse all verified products offered by this seller:</p>
+    <div class="products" style="grid-template-columns: repeat(3, 1fr); margin-top: 15px;">
+      ${sellerProducts.map(p => `
+        <div class="card" onclick="closeModal('sellerModal'); openProductDetail('${p.id}')">
+          <div class="pic" style="height:140px"><img src="${p.image}" alt="${p.name}"></div>
+          <div class="info">
+            <div class="name" style="font-size:13px">${p.name}</div>
+            <div class="price" style="font-size:15px">Rs. ${p.price.toLocaleString()}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  closeModal('productModal');
+  openModal('sellerModal');
+}
+
+// Checkout Modal
+function openCheckout() {
+  if (cart.length === 0) return alert('Your cart is empty.');
+  closeCart();
+  updateCheckoutTotal();
+  openModal('checkoutModal');
+}
+
+function updateCheckoutTotal() {
+  const subtotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+  const deliveryFee = parseInt(document.getElementById('deliveryMethod').value) || 0;
+  document.getElementById('checkoutTotal').textContent = `Rs. ${(subtotal + deliveryFee).toLocaleString()}`;
+}
+
+function shareLocation() {
+  const locTxt = document.getElementById('locationText');
+  if (navigator.geolocation) {
+    locTxt.textContent = 'Locating...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        locTxt.textContent = `Location shared: Lat ${pos.coords.latitude.toFixed(3)}, Long ${pos.coords.longitude.toFixed(3)}`;
+      },
+      () => {
+        locTxt.textContent = 'Unable to retrieve location. Please type manually.';
+      }
+    );
+  } else {
+    locTxt.textContent = 'Geolocation is not supported by your browser.';
+  }
+}
+
+function placeOrder() {
+  const name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+
+  if (!name || !phone || !address) {
+    alert('Please fill in your name, phone number, and address.');
+    return;
+  }
+
+  alert(`Thank you for your order, ${name}! Your order has been placed successfully.`);
+  cart = [];
+  saveState();
+  closeModal('checkoutModal');
+}
+
+// Account Modal
+function openAccount() {
+  document.getElementById('accountName').value = account.name || '';
+  document.getElementById('accountEmail').value = account.email || '';
+  document.getElementById('accountStatus').textContent = '';
+  openModal('accountModal');
+}
+
+function loadAccountData() {
+  if (account.name) document.getElementById('accountName').value = account.name;
+  if (account.email) document.getElementById('accountEmail').value = account.email;
+}
+
+function saveAccount() {
+  account.name = document.getElementById('accountName').value.trim();
+  account.email = document.getElementById('accountEmail').value.trim();
+  saveState();
+  const status = document.getElementById('accountStatus');
+  status.textContent = 'Account details saved successfully!';
+  status.style.color = 'var(--green)';
+}
+</script>
+</body>
+</html>
